@@ -21,11 +21,29 @@
 
 
 module top(
+    input sysclk,
     input [3:0] sw,
     input [3:0] btn,
-    output [3:0] led
+    output [3:0] led,
+    output led6_r,
+    output led6_g,
+    output led6_b
     );
     
-    not_mod ins1(sw[0], led[0]);
-    not_mod ins2(btn[0], led[1]);
+    reg [26:0] divider = 0;
+    reg [3:0] led_divider = 0;
+    
+    always @(posedge sysclk) begin
+      if(divider == 27'd124_999_999) begin
+        divider <= 0;
+        led_divider <= led_divider + 1;
+      end else begin
+        divider <= divider + 1;
+      end
+    end
+    
+    assign led6_r = sw[0];
+    assign led6_g = btn[0];
+    assign led6_b = btn[3];
+    assign led = led_divider;
 endmodule
