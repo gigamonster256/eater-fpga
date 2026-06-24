@@ -3,3 +3,10 @@ eater-fpga.hw/
 eater-fpga.ip_user_files/
 eater-fpga.sim/
 eater-fpga.runs/
+
+vivado.log
+vivado.jou
+
+
+vivado_*.backup.log
+vivado_*.backup.jou
